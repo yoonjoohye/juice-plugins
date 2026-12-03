@@ -1,0 +1,9 @@
+{
+  "name": "juice-dev-workflow",
+  "version": "0.1.0",
+  "description": "Juice AI 개발 워크플로우: 기획 점검(구멍 찾기 + 기획 확인서 + PM 승인) → 개발 규칙(React/Next.js, FastAPI, PostgreSQL, Redis, S3, AWS, Docker, GitHub Actions) → 실행 기반 검수",
+  "author": {
+    "name": "Juice"
+  },
+  "keywords": ["planning", "review", "qa", "fastapi", "nextjs", "react", "aws"]
+}

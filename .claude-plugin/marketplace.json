@@ -1,0 +1,13 @@
+{
+  "name": "juice-plugins",
+  "owner": { "name": "yoonjoohye" },
+  "metadata": { "description": "Juice 개인 플러그인 모음" },
+  "plugins": [
+    {
+      "name": "juice-dev-workflow",
+      "source": "./plugins/juice-dev-workflow",
+      "description": "기획 점검(구멍 찾기 + 기획 확인서 + PM 승인) → 개발 규칙 → 실행 기반 검수",
+      "version": "0.1.0"
+    }
+  ]
+}
