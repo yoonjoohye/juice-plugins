@@ -1,13 +1,17 @@
 {
   "name": "juice-plugins",
-  "owner": { "name": "yoonjoohye" },
-  "metadata": { "description": "Juice 개인 플러그인 모음" },
+  "owner": {
+    "name": "yoonjoohye"
+  },
+  "metadata": {
+    "description": "Juice 개인 플러그인 모음"
+  },
   "plugins": [
     {
       "name": "juice-dev-workflow",
       "source": "./plugins/juice-dev-workflow",
-      "description": "기획 점검(구멍 찾기 + 기획 확인서 + PM 승인) → 개발 규칙 → 실행 기반 검수",
-      "version": "0.1.0"
+      "description": "기획 점검(구멍 찾기 + 기획 확인서 + PM 승인 + 완성 기획서) → UI/UX 결정(UIBowl 레퍼런스 + 디자인 확인서) → 개발 규칙 → 실행 기반 검수 → 개발 문서화(API 연동·흐름도·구조·서비스 설명서·업데이트 내역)",
+      "version": "0.2.0"
     }
   ]
 }

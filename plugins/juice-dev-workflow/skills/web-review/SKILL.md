@@ -16,12 +16,13 @@ metadata:
 "아마 될 것이다"라고 쓰지 않는다. 확인한 것과 확인하지 못한 것을 구분한다.
 
 ## 1단계. 기준 불러오기
-1. `docs/spec.md`의 승인된 **완성 기준**, `docs/data-flow.md`의 **데이터 흐름 표·CRUD 표·캐시 무효화 목록**을 읽는다.
+1. `docs/spec.md`의 승인된 **완성 기준**, `docs/data-flow.md`의 **데이터 흐름 표·CRUD 표·캐시 무효화 목록**, `docs/ui-design.md`(있으면)의 **디자인 토큰·화면별 결정**을 읽는다.
 2. 문서가 없으면 요청 내용에서 "○○하면 → ○○된다" 기준을 3~10개 만들고 사용자 확인 후 진행한다.
 
 ## 2단계. 실행
 1. `docker compose up -d`로 전체를 띄운다(없으면 프로젝트의 dev 명령, 정적 HTML은 `python3 -m http.server`).
 2. 백엔드·프론트 단위 테스트를 먼저 돌린다(`pytest`, `npm test`). 실패하면 기록한다.
+   이어서 품질 검사를 돌린다: `bash ${CLAUDE_PLUGIN_ROOT}/skills/dev-rules/scripts/quality_check.sh .` — 타입 오류·`any`·레거시·취약점 ❌는 **🔴 심각**으로 보고한다.
 3. Playwright로 화면 검사를 한다. `scripts/smoke_check.py`를 출발점으로 쓴다.
    ```bash
    pip install playwright --break-system-packages && playwright install chromium
@@ -79,3 +80,4 @@ metadata:
 - 고친 뒤에는 2~4단계를 다시 실행해 다른 곳이 망가지지 않았는지 확인한다(저장된 `tests/e2e/` 전체 재실행).
 - **🔴가 0개가 될 때까지 반복**한다. 🟡·⚪ 처리 여부는 PM이 정한다.
 - 기획에 없던 문제(기능 자체가 빠짐)는 plan-check로 돌아가도록 안내한다.
+- 🔴가 0개가 되면 dev-docs로 개발 문서를 만들거나 고치도록 안내한다.

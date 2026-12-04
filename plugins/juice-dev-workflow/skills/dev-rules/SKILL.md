@@ -15,7 +15,8 @@ metadata:
 ## 시작 전 확인
 1. `docs/spec.md`에 **승인 기록**이 있는지 확인한다. 없으면 개발하지 말고 plan-check부터 진행하도록 안내한다.
 2. 승인된 버전의 완성 기준과 `docs/data-flow.md`를 읽고 그 범위 안에서만 만든다.
-3. 기획에 없는 기능이 필요해지면 임의로 만들지 말고 사용자에게 묻는다(필요 시 plan-check 재실행).
+3. **화면 개발**은 `docs/ui-design.md`에 디자인 승인 기록이 있어야 시작한다. 없으면 ui-design부터 진행하도록 안내한다(API·DB 개발은 plan-check 승인만으로 가능). 색·글꼴·여백은 결정서의 토큰만 쓰고, 화면마다 임의로 새 값을 만들지 않는다.
+4. 기획에 없는 기능이 필요해지면 임의로 만들지 말고 사용자에게 묻는다(필요 시 plan-check 재실행).
 
 ## 기술 스택
 
@@ -54,12 +55,25 @@ metadata:
 7. 화면마다 **로딩 / 오류 / 빈 상태**를 구현한다.
 8. 개인정보(전화번호·이메일 등)는 로그에 남기지 않는다.
 
+## 코드 품질 (필수 — 상세는 `references/code-quality.md`)
+1. **LTS 우선 + 버전 관리**: LTS가 있으면 LTS(Node는 Active LTS, Ubuntu LTS), LTS가 없으면 최신 안정 버전(Python·PostgreSQL·Redis·라이브러리)으로 설치한다. 테스트판(alpha·beta·rc)과 `latest` 태그는 쓰지 않는다. 버전은 설치 직전에 endoflife.date로 확인하고 `.nvmrc`·`.python-version`·Dockerfile·CI를 같은 숫자로 고정한다. 잠금 파일(`package-lock.json`, `uv.lock`) 커밋. 새 라이브러리는 넣기 전에 최신 버전·유지보수·deprecated·타입 지원·취약점·라이선스를 **명령으로 확인해 표로 보고**하고 승인받는다. AI가 기억하는 버전을 그대로 쓰지 않는다.
+2. **레거시 금지**: deprecated API·옛 패턴(클래스 컴포넌트, Pages Router, Pydantic v1, SQLAlchemy 1.x `session.query`, `on_event`, `typing.List` 등)을 쓰지 않는다. 기존 코드에서 발견하면 목록으로 보고한다(요청 없이 고치지 않는다).
+3. **타입 오류 0, `any` 금지**: TS `strict` + typescript-eslint `strictTypeChecked`, Python `mypy --strict` + `Any` 금지. `as any`·`@ts-ignore`·`!`·`as X` 단언·이유 없는 `# type: ignore` 금지. 외부 입력은 zod/Pydantic으로 검사하고, API 타입은 openapi.json에서 생성한다.
+4. **클린 코드·일관성**: 새 코드는 **기존 같은 종류 코드의 방식을 먼저 읽고 똑같이** 쓴다. 함수 40줄·파일 300줄·중첩 3단계·복잡도 10 이하, 의미 있는 이름, 매직 넘버 금지, 계층 분리(router→service→model / page→hook→api), 주석 처리된 코드·console.log·print 금지.
+5. **기능마다 품질 검사**: 커밋 전에 실행해 ❌가 0개여야 한다.
+   ```bash
+   bash ${CLAUDE_PLUGIN_ROOT}/skills/dev-rules/scripts/quality_check.sh .
+   ```
+   예외가 꼭 필요하면 사용자 승인 + 코드에 이유 주석을 남기고 보고에 적는다.
+
 ## 상세 참고 문서 (필요할 때 읽기)
+- `references/code-quality.md` — 버전 관리, 레거시 목록, 타입 설정(tsconfig·eslint·mypy·ruff), 클린 코드 기준
 - `references/project-structure.md` — 폴더 구조, 이름 규칙, 코드 스타일
 - `references/s3-presigned.md` — 이미지 업로드·조회·삭제 흐름과 FastAPI 예시
 - `references/docker-cicd.md` — docker-compose, GitHub Actions(테스트 → dev 자동 배포 → prod 승인 배포)
 - `references/aws.md` — AWS 구성, 비용 주의 사항
 
 ## 완료 시
-- 기능 구현이 끝나면 **web-review 스킬로 검수**하고 결과를 보고한다. 검수 없이 "완료"라고 하지 않는다.
+- 기능 구현이 끝나면 품질 검사(❌ 0개)를 통과한 뒤 **web-review 스킬로 검수**하고 결과를 보고한다. 검수 없이 "완료"라고 하지 않는다.
+- 검수에 합격하면 **dev-docs 스킬로 개발 문서**(API 연동·흐름도·구조·데이터)를 만들거나 고친다. 이미 문서가 있으면 코드를 바꿀 때 해당 문서도 같은 커밋에서 고친다.
 - 운영(prod) 배포는 사람이 승인해야 한다. 자동으로 운영에 배포하지 않는다.

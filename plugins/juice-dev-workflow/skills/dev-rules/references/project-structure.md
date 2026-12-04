@@ -10,9 +10,18 @@ project/
 │   ├── ci.yml              # 테스트
 │   └── deploy.yml          # dev 자동 / prod 승인 배포
 ├── docs/
+│   ├── plan.md             # 완성 기획서 (구멍 보완 포함)
 │   ├── spec.md             # 기획 명세 + 승인 기록
 │   ├── data-flow.md        # 다이어그램, 데이터 흐름 표, CRUD 표
 │   ├── plan-review.html    # 기획 확인서
+│   ├── ui-design.md        # UI 결정서 (+ ui-review.html 디자인 확인서)
+│   ├── README.md           # 개발 문서 목차 (dev-docs)
+│   ├── architecture.md     # 시스템 구조·실행·배포
+│   ├── api.md, openapi.json# API 연동 문서
+│   ├── flows.md            # 흐름도·시퀀스 다이어그램
+│   ├── database.md         # ERD·Redis 키·S3 경로
+│   ├── service-guide.md    # 서비스 설명서 (비개발자용)
+│   ├── CHANGELOG.md        # 업데이트 내역
 │   └── reviews/            # 검수 보고서, 스크린샷
 ├── frontend/               # React(B2B) 또는 Next.js(B2C)
 │   └── src/
@@ -54,7 +63,8 @@ project/
 - 모든 테이블에 `created_at`, `updated_at`. 삭제 정책은 spec에 따름(소프트 삭제 시 `deleted_at`)
 
 ## 코드 스타일
-- TypeScript: ESLint + Prettier, `strict: true`, `any` 금지
-- Python: Ruff(lint+format), 타입 힌트 필수
+- TypeScript: ESLint(typescript-eslint strictTypeChecked) + Prettier, `strict: true`, `any` 금지
+- Python: Ruff(lint+format) + mypy strict, 타입 힌트 필수, `Any` 금지
+- 상세 기준·설정 파일 예시: `code-quality.md`
 - 테스트: 백엔드 pytest, 프론트 Vitest, 화면 흐름 Playwright
 - 주석은 "왜"를 쓴다. 한국어 주석 허용

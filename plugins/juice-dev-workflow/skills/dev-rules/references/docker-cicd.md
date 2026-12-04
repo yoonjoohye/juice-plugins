@@ -4,7 +4,7 @@
 ```yaml
 services:
   db:
-    image: postgres:16
+    image: postgres:{RDS와 같은 메이저}   # code-quality.md 버전 선택 원칙 (LTS 우선, 없으면 최신 안정)
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: app
@@ -12,7 +12,7 @@ services:
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
   redis:
-    image: redis:7
+    image: redis:{ElastiCache와 같은 메이저}
     ports: ["6379:6379"]
   minio:            # 로컬용 S3
     image: minio/minio
@@ -51,28 +51,29 @@ name: CI
 on: [push, pull_request]
 jobs:
   backend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Ubuntu LTS 고정 (latest 금지)
     services:
       postgres:
-        image: postgres:16
+        image: postgres:{RDS와 같은 메이저}   # code-quality.md 버전 선택 원칙 (LTS 우선, 없으면 최신 안정)
         env: { POSTGRES_PASSWORD: test, POSTGRES_DB: test }
         ports: ["5432:5432"]
       redis:
-        image: redis:7
+        image: redis:{ElastiCache와 같은 메이저}
         ports: ["6379:6379"]
     steps:
+      # 액션 버전도 최신 안정 메이저로 (Dependabot github-actions가 갱신)
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install -e "backend[dev]"
-      - run: ruff check backend && pytest backend
+        with: { python-version-file: backend/.python-version }
+      - run: pip install -e "backend[dev]" pip-audit
+      - run: cd backend && ruff check . && ruff format --check . && mypy app && pytest -W error::DeprecationWarning && pip-audit
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # Ubuntu LTS 고정 (latest 금지)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - run: cd frontend && npm ci && npm run lint && npm test && npm run build
+        with: { node-version-file: frontend/.nvmrc }   # Node 버전은 .nvmrc 한 곳에서 관리 (Active LTS 숫자, 예: 26)
+      - run: cd frontend && npm ci && npx tsc --noEmit && npx eslint . --max-warnings 0 && npm audit --audit-level=high && npm test && npm run build
 ```
 
 ### 배포 원칙

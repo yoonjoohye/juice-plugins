@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{프로젝트명} 디자인 확인서 v1</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  /* 문서 스타일 (plan-review와 동일) */
+  :root { --ink:#1f2328; --muted:#656d76; --line:#d0d7de; --bg:#f6f8fa; --accent:#0f6e56; --red:#cf222e; --redbg:#ffebe9; --amber:#9a6700; --amberbg:#fff8c5; }
+  /* 결정한 디자인 토큰 — 4단계 값으로 바꾼다. 와이어프레임은 이 값만 쓴다. */
+  .tokens { --t-primary:#2563eb; --t-gray-50:#f9fafb; --t-gray-200:#e5e7eb; --t-gray-400:#9ca3af; --t-gray-700:#374151; --t-gray-900:#111827; --t-success:#16a34a; --t-warning:#d97706; --t-danger:#dc2626; --t-radius:8px; --t-font:"Pretendard","Malgun Gothic",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:32px 20px 80px; }
+  header { border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:24px; }
+  header h1 { margin:0; font-size:26px; }
+  .meta { color:var(--muted); font-size:14px; margin-top:6px; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:bold; background:var(--amberbg); color:var(--amber); }
+  nav { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:28px; font-size:14px; }
+  nav a { color:var(--accent); text-decoration:none; margin-right:14px; white-space:nowrap; }
+  section { margin-bottom:40px; }
+  h2 { font-size:19px; border-left:4px solid var(--accent); padding-left:10px; margin:0 0 12px; }
+  h3 { font-size:16px; margin:20px 0 8px; }
+  .summary { font-size:17px; background:var(--bg); padding:16px; border-radius:8px; }
+  .chip { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 12px; margin-right:6px; font-size:14px; }
+  .diagram { border:1px solid var(--line); border-radius:8px; padding:16px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--bg); }
+  .legend { font-size:13px; color:var(--muted); margin-top:6px; }
+
+  /* 2. 토큰 견본 */
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+  .sw { border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:13px; }
+  .sw i { display:block; height:56px; }
+  .sw div { padding:6px 8px; }
+  .type-scale p { margin:4px 0; font-family:var(--t-font); }
+
+  /* 3. 컴포넌트 견본 */
+  .comp { display:flex; flex-wrap:wrap; gap:12px; align-items:center; font-family:var(--t-font); }
+  .btn { border:0; border-radius:var(--t-radius); padding:10px 16px; font-size:14px; font-family:inherit; }
+  .btn.primary { background:var(--t-primary); color:#fff; }
+  .btn.secondary { background:#fff; color:var(--t-gray-700); border:1px solid var(--t-gray-200); }
+  .btn.danger { background:var(--t-danger); color:#fff; }
+  .btn[disabled] { opacity:.45; }
+  .field { display:flex; flex-direction:column; gap:4px; font-size:13px; width:240px; }
+  .field input { border:1px solid var(--t-gray-200); border-radius:var(--t-radius); padding:9px 10px; font-family:inherit; }
+  .field.err input { border-color:var(--t-danger); }
+  .field.err small { color:var(--t-danger); }
+
+  /* 4. 레퍼런스 후보 카드 */
+  .cands { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px; font-size:14px; }
+  .card.rec { border:2px solid var(--accent); }
+  .card .tag { font-size:12px; font-weight:bold; color:var(--muted); }
+  .card.rec .tag { color:var(--accent); }
+  .thumb { aspect-ratio:16/10; background:var(--bg); border-radius:6px; margin:8px 0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; overflow:hidden; }
+  .thumb img { width:100%; height:100%; object-fit:cover; }
+  .card ul { margin:6px 0; padding-left:18px; }
+  .card a { color:var(--accent); }
+
+  /* 5. 와이어프레임 — 형태만 보여준다 (회색 박스 + 이름) */
+  .wf-row { display:flex; gap:24px; align-items:flex-start; overflow-x:auto; padding-bottom:8px; }
+  .wf-label { font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .wf { border:1px solid var(--t-gray-400); border-radius:12px; background:#fff; font-family:var(--t-font); font-size:11px; color:var(--t-gray-700); display:flex; flex-direction:column; gap:6px; padding:8px; }
+  .wf.mobile { width:195px; min-height:400px; }        /* 390px의 1/2 */
+  .wf.desktop { width:576px; min-height:340px; }       /* 1440px의 2/5 */
+  .wf .box { background:var(--t-gray-200); border-radius:4px; padding:6px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .wf .box.pri { background:var(--t-primary); color:#fff; }
+  .wf .row { display:flex; gap:6px; }
+  .wf .grow { flex:1; }
+  .wf .side { width:110px; }
+
+  ol.q li { margin-bottom:10px; }
+  .q .opt { display:block; color:var(--muted); font-size:14px; }
+  .q .rec { color:var(--accent); font-weight:bold; }
+  .approve { border:2px dashed var(--accent); border-radius:8px; padding:20px; }
+  .approve p { margin:6px 0; }
+  @media (max-width:760px) { .cands { grid-template-columns:1fr; } }
+  @media print { nav { display:none; } }
+</style>
+</head>
+<body class="tokens">
+<div class="wrap">
+  <header>
+    <h1>{프로젝트명} 디자인 확인서</h1>
+    <div class="meta">버전 v1 · 작성일 YY.MM.DD · 기준 기획 spec v1 · 레퍼런스: UIBowl 인기순 · <span class="badge">승인 대기</span></div>
+  </header>
+
+  <nav>
+    <a href="#s1">1. 요약</a><a href="#s2">2. 디자인 방향</a><a href="#s3">3. 공통 컴포넌트</a><a href="#s4">4. 사용자 흐름</a><a href="#s5">5. 화면 형태</a><a href="#s6">6. 화면별 레퍼런스</a><a href="#s7">7. 질문</a><a href="#s8">8. 승인</a>
+  </nav>
+
+  <section id="s1">
+    <h2>1. 한 줄 요약</h2>
+    <div class="summary">{누구를 위한} {서비스}를 {분위기} 느낌으로 만든다. 주 기기: {PC/모바일}.</div>
+    <p><span class="chip">{키워드1}</span><span class="chip">{키워드2}</span><span class="chip">{키워드3}</span></p>
+  </section>
+
+  <section id="s2">
+    <h2>2. 디자인 방향</h2>
+    <h3>색</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:var(--t-primary)"></i><div><b>primary</b><br>#2563eb · 주 버튼, 링크</div></div>
+      <div class="sw"><i style="background:var(--t-gray-900)"></i><div><b>gray-900</b><br>#111827 · 본문 글자</div></div>
+      <div class="sw"><i style="background:var(--t-gray-50)"></i><div><b>gray-50</b><br>#f9fafb · 배경</div></div>
+      <div class="sw"><i style="background:var(--t-danger)"></i><div><b>danger</b><br>#dc2626 · 삭제, 오류</div></div>
+    </div>
+    <p class="legend">본문 글자/배경 명도 대비 {N}:1 (기준 4.5:1 이상)</p>
+    <h3>글자 크기</h3>
+    <div class="type-scale">
+      <p style="font-size:32px">제목 32px</p><p style="font-size:20px">소제목 20px</p><p style="font-size:16px">본문 16px</p><p style="font-size:12px">캡션 12px</p>
+    </div>
+    <h3>여백·모서리</h3>
+    <p class="legend">여백 4px 단위(4·8·12·16·24·32) · 모서리 {8}px · 반응형 390 / 768 / 1440px · UI 라이브러리: {선택}</p>
+  </section>
+
+  <section id="s3">
+    <h2>3. 공통 컴포넌트</h2>
+    <div class="comp">
+      <button class="btn primary">저장</button>
+      <button class="btn secondary">취소</button>
+      <button class="btn danger">삭제</button>
+      <button class="btn primary" disabled>처리 중…</button>
+    </div>
+    <div class="comp" style="margin-top:12px">
+      <label class="field">이메일 *<input placeholder="name@example.com"></label>
+      <label class="field err">전화번호 *<input value="010-12"><small>전화번호 형식이 올바르지 않습니다.</small></label>
+    </div>
+    <p class="legend">토스트: 저장 완료 3초 표시 · 삭제 확인 창: 위험 버튼 · 목록 로딩: 스켈레톤 · 빈 화면: 안내 문구 + 행동 버튼</p>
+  </section>
+
+  <section id="s4">
+    <h2>4. 사용자 흐름</h2>
+    <div class="diagram"><pre class="mermaid">
+flowchart LR
+  A[홈] --> B[목록]
+  B --> C[상세]
+  C --> D[등록·수정 폼]
+  D -->|저장 성공| C
+  D -->|오류| D
+  B -->|결과 없음| E[빈 화면]
+    </pre></div>
+    <p class="legend">plan-check의 사용자 흐름도와 같은 내용. 화면 이름 옆에 채택한 레퍼런스를 적어도 된다.</p>
+  </section>
+
+  <section id="s5">
+    <h2>5. 화면 형태 (와이어프레임)</h2>
+    <p class="legend">위치와 크기만 보여주는 형태 그림이다. 실제 글자·이미지·세부 디자인은 개발 단계에서 토큰대로 만든다.</p>
+
+    <h3>{화면명: 목록}</h3>
+    <div class="wf-row">
+      <div>
+        <div class="wf-label">PC 1440px</div>
+        <div class="wf desktop">
+          <div class="box">헤더 · 로고 · 메뉴</div>
+          <div class="row grow">
+            <div class="box side">사이드 메뉴</div>
+            <div class="grow" style="display:flex;flex-direction:column;gap:6px">
+              <div class="row"><div class="box grow">검색 · 필터</div><div class="box pri">+ 등록</div></div>
+              <div class="box grow" style="min-height:180px">표 (이름 · 상태 · 날짜 · 관리)</div>
+              <div class="box">페이지 나누기</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="wf-label">모바일 390px</div>
+        <div class="wf mobile">
+          <div class="box">헤더 · ☰</div>
+          <div class="box">검색</div>
+          <div class="box" style="min-height:60px">카드</div>
+          <div class="box" style="min-height:60px">카드</div>
+          <div class="box" style="min-height:60px">카드</div>
+          <div class="box pri">+ 등록</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>6. 화면별 레퍼런스</h2>
+    <h3>{화면 유형: 목록·표} — 해당 화면: {상품 목록, 주문 목록}</h3>
+    <div class="cands">
+      <div class="card rec">
+        <div class="tag">✅ 추천</div>
+        <div class="thumb">이미지 없음</div>
+        <b>{서비스명} · {화면명}</b><br>
+        <span class="legend">인기 ♥ {1,234} · 적합도 {9}/10</span>
+        <ul><li>+ {가져올 점}</li><li>+ {가져올 점}</li><li>− {버릴 점}</li></ul>
+        <a href="{UIBowl 링크}" target="_blank" rel="noopener">UIBowl에서 보기 →</a>
+      </div>
+      <div class="card">
+        <div class="tag">대안 1</div>
+        <div class="thumb">이미지 없음</div>
+        <b>{서비스명} · {화면명}</b><br>
+        <span class="legend">인기 ♥ {} · 적합도 {}/10</span>
+        <ul><li>+ {}</li><li>− {}</li></ul>
+        <a href="{UIBowl 링크}" target="_blank" rel="noopener">UIBowl에서 보기 →</a>
+      </div>
+      <div class="card">
+        <div class="tag">대안 2</div>
+        <div class="thumb">이미지 없음</div>
+        <b>{서비스명} · {화면명}</b><br>
+        <span class="legend">인기 ♥ {} · 적합도 {}/10</span>
+        <ul><li>+ {}</li><li>− {}</li></ul>
+        <a href="{UIBowl 링크}" target="_blank" rel="noopener">UIBowl에서 보기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>7. 결정이 필요한 질문</h2>
+    <ol class="q">
+      <li>{질문}
+        <span class="opt">A. {선택지} · B. {선택지}</span>
+        <span class="opt rec">추천: A — {이유}</span></li>
+    </ol>
+  </section>
+
+  <section id="s8">
+    <h2>8. 승인</h2>
+    <div class="approve">
+      <p>확인 후 채팅으로 <b>"디자인 승인"</b> 또는 바꿀 후보(예: "목록은 대안 1로")를 알려주세요.</p>
+      <p>승인일: ____ · 승인자: ____ · 선택한 후보·변경 내용: ____</p>
+    </div>
+  </section>
+</div>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });</script>
+</body>
+</html>
