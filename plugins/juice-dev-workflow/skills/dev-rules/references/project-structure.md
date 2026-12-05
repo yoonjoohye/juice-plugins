@@ -11,6 +11,11 @@ project/
 │   └── deploy.yml          # dev 자동 / prod 승인 배포
 ├── docs/
 │   ├── plan.md             # 완성 기획서 (구멍 보완 포함)
+│   ├── decisions.md        # 결정 기록 (D-번호) — 결정은 여기에만
+│   ├── glossary.md         # 용어집 (한글 용어 + 코드 이름)
+│   ├── adr/                # 되돌리기 어려운 결정의 이유 0001-slug.md
+│   ├── questions/          # 외부 확인 설문지
+│   ├── tickets/            # 개발 티켓 (dev-tickets) NN-slug.md + README.md 목록
 │   ├── spec.md             # 기획 명세 + 승인 기록
 │   ├── data-flow.md        # 다이어그램, 데이터 흐름 표, CRUD 표
 │   ├── plan-review.html    # 기획 확인서

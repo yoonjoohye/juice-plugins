@@ -54,7 +54,7 @@ metadata:
    - `backend/app/routers/`(엔드포인트·권한), `schemas/`(요청·응답·검사 규칙), `services/`(S3·Redis 처리), `models/`·`alembic/`(테이블·관계)
    - `frontend/src/api/`(화면이 부르는 API), `pages|app/`(화면 목록·이동)
    - `docker-compose.yml`, `.env.example`, `.github/workflows/`, 인프라 설정
-3. 기획 문서(`spec.md`, `data-flow.md`, 있으면 `ui-design.md`)와 최신 검수 보고서(`docs/reviews/`)를 읽는다.
+3. 기획 문서(`plan.md`, `spec.md`, `data-flow.md`, `decisions.md`, `glossary.md`, 있으면 `ui-design.md`)와 최신 검수 보고서(`docs/reviews/`)를 읽는다.
 
 ## 2단계. 문서 쓰기
 양식대로 쓰고, 아래를 지킨다.
@@ -63,6 +63,7 @@ metadata:
 - 예시 값은 **가짜 데이터**만 쓴다(`홍길동`, `user@example.com`, `010-0000-0000`). 실제 개인정보·토큰·비밀번호·계좌번호를 넣지 않는다.
 - 환경변수는 **이름과 용도만** 적고 값은 쓰지 않는다(`.env.example` 기준).
 - 시퀀스 다이어그램은 최소 **로그인(인증)**, **파일 업로드(S3 Presigned URL)**, **대표 등록→수정→삭제** 흐름을 그린다(해당 기능이 있을 때).
+- 용어는 `glossary.md`의 말을 쓴다(서비스 설명서는 한글 용어, 개발 문서는 코드 이름을 괄호로 함께).
 - 글은 짧게, 표 위주. 전문 용어는 처음 나올 때 괄호로 풀어쓴다.
 
 ### 서비스 설명서·업데이트 내역

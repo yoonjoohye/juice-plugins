@@ -45,7 +45,7 @@
   </header>
 
   <nav>
-    <a href="#s1">1. 요약</a><a href="#s2">2. 화면 구성</a><a href="#s3">3. 사용자 흐름</a><a href="#s4">4. 데이터 흐름</a><a href="#s5">5. CRUD 표</a><a href="#s6">6. 완성 기준</a><a href="#s7">7. 질문</a><a href="#s8">8. 승인</a>
+    <a href="#s1">1. 요약</a><a href="#s2">2. 화면 구성</a><a href="#s3">3. 사용자 흐름</a><a href="#s4">4. 데이터 흐름</a><a href="#s5">5. CRUD 표</a><a href="#s6">6. 완성 기준</a><a href="#s7">7. 주요 결정</a><a href="#s8">8. 승인</a>
   </nav>
 
   <section id="s1">
@@ -111,14 +111,19 @@ flowchart LR
   </section>
 
   <section id="s7">
-    <h2>7. 결정이 필요한 질문</h2>
+    <h2>7. 주요 결정 · 남은 가정</h2>
+    <p class="legend">질문 라운드에서 정한 결정 N개 중 핵심만. 전체는 docs/decisions.md</p>
+    <table>
+      <tr><th>번호</th><th>결정</th><th>방식</th></tr>
+      <tr><td>D-07</td><td>상품 삭제는 숨김(복구 가능)</td><td>추천 수락</td></tr>
+      <tr><td>D-12</td><td>문의는 담당자 메일 + 관리자 페이지 둘 다</td><td>사용자 답</td></tr>
+    </table>
+    <h3 style="font-size:16px;margin:16px 0 8px">⚠️ 가정 · 외부 확인 대기 (바뀌면 영향)</h3>
     <ol class="q">
-      <li><span class="prio p1">사용 불가</span>문의 내용은 어디로 보낼까요?
-        <span class="opt">A. 담당자 메일 · B. 관리자 페이지 · C. 둘 다</span>
-        <span class="rec">추천: C — 메일 누락 시에도 관리자 페이지에서 확인 가능</span></li>
-      <li><span class="prio p2">불편</span>제품 사진 최대 몇 장까지 올릴 수 있나요?
-        <span class="opt">A. 5장 · B. 10장</span>
-        <span class="rec">추천: A — 상세 페이지 로딩 속도 유지</span></li>
+      <li><span class="prio p1">가정</span>[D-09] 가격 변경 시 지난 주문은 주문 시점 가격 유지
+        <span class="opt">바뀌면: 주문 상세 화면 · orders 테이블 · 티켓 05</span></li>
+      <li><span class="prio p2">외부 확인</span>[Q18] 세금계산서 발행 주체 — 회계 담당 확인 중
+        <span class="opt">docs/questions/YYMMDD_회계_세금계산서.md</span></li>
     </ol>
   </section>
 

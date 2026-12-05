@@ -36,10 +36,12 @@ metadata:
 다른 기술이 필요하면 이유를 설명하고 사용자 승인을 받는다.
 
 ## 개발 방식
-- **기능 하나씩** 만든다 → 실행해서 확인 → Git 커밋. 한 번에 여러 기능을 만들지 않는다.
+- **티켓 단위로 개발한다**: plan-check·ui-design 승인 후 **dev-tickets**로 세로 조각 티켓을 나누고 승인받은 뒤, **dev-implement**로 티켓 하나씩 만든다(테스트 먼저 dev-tdd → 품질 검사 → 커밋 → dev-review → 수정 커밋). 한 번에 여러 기능을 만들지 않는다.
+- 원인이 불분명한 버그·실패·느려짐은 추측으로 고치지 말고 **dev-debug** 절차(빨개지는 확인 루프 먼저)를 따른다.
+- 모듈을 나눌 때는 `references/module-design.md`(깊은 모듈, 경계, 어댑터)를 따른다.
 - 커밋 메시지: `feat: 문의 폼 추가`, `fix: 사진 삭제 시 S3 파일 미삭제 수정` (feat/fix/refactor/docs/test/chore)
 - 기존 파일을 크게 바꿀 때는 무엇을 왜 바꾸는지 먼저 설명한다. 요청하지 않은 부분은 고치지 않는다.
-- 파일을 삭제하지 않는다. 필요하면 사용자에게 확인받는다.
+- 기존 파일을 삭제하지 않는다. 필요하면 사용자에게 확인받는다. (이번 작업 중 내가 만든 임시 파일·디버그 스크립트는 정리해도 된다.)
 - `docker compose up` 한 번으로 프론트·API·DB·Redis가 모두 실행되도록 유지한다.
 
 ## 필수 규칙
@@ -55,6 +57,11 @@ metadata:
 7. 화면마다 **로딩 / 오류 / 빈 상태**를 구현한다.
 8. 개인정보(전화번호·이메일 등)는 로그에 남기지 않는다.
 
+## 데이터 설계 (필수 — 상세는 `references/data-design.md`)
+- 데이터는 지금 넉넉하고 구조적으로 남긴다: 숨김 삭제, 상태 이력·감사 기록, 시점 값 보존, `created_by`·`source`, 코드 값·단위 있는 숫자, 조직 ID(B2B), 공개 ID, 원본 이벤트 로그.
+- 코드 추상화는 필요할 때 만든다(구현체 하나뿐인 추상화·쓰지 않는 옵션 금지). 단, **구현 요청을 받은 기능은 dev-implement "확장성 검토"로 늘어날 방향을 확인**하고, 그 방향으로는 추가만 하면 되는 모양(역할 이름의 입구, 등록 맵, 설정·코드 테이블)으로 만든다.
+- 개인정보는 최소 수집·보관 기간·가명 처리.
+
 ## 코드 품질 (필수 — 상세는 `references/code-quality.md`)
 1. **LTS 우선 + 버전 관리**: LTS가 있으면 LTS(Node는 Active LTS, Ubuntu LTS), LTS가 없으면 최신 안정 버전(Python·PostgreSQL·Redis·라이브러리)으로 설치한다. 테스트판(alpha·beta·rc)과 `latest` 태그는 쓰지 않는다. 버전은 설치 직전에 endoflife.date로 확인하고 `.nvmrc`·`.python-version`·Dockerfile·CI를 같은 숫자로 고정한다. 잠금 파일(`package-lock.json`, `uv.lock`) 커밋. 새 라이브러리는 넣기 전에 최신 버전·유지보수·deprecated·타입 지원·취약점·라이선스를 **명령으로 확인해 표로 보고**하고 승인받는다. AI가 기억하는 버전을 그대로 쓰지 않는다.
 2. **레거시 금지**: deprecated API·옛 패턴(클래스 컴포넌트, Pages Router, Pydantic v1, SQLAlchemy 1.x `session.query`, `on_event`, `typing.List` 등)을 쓰지 않는다. 기존 코드에서 발견하면 목록으로 보고한다(요청 없이 고치지 않는다).
@@ -67,6 +74,8 @@ metadata:
    예외가 꼭 필요하면 사용자 승인 + 코드에 이유 주석을 남기고 보고에 적는다.
 
 ## 상세 참고 문서 (필요할 때 읽기)
+- `references/data-design.md` — 확장성·데이터 가치 원칙(이력·감사·시점 값·구조화·조직 ID·공개 ID·이벤트 로그·보관 정책)
+- `references/module-design.md` — 깊은 모듈, 입구·경계·어댑터, 테스트하기 쉬운 구조
 - `references/code-quality.md` — 버전 관리, 레거시 목록, 타입 설정(tsconfig·eslint·mypy·ruff), 클린 코드 기준
 - `references/project-structure.md` — 폴더 구조, 이름 규칙, 코드 스타일
 - `references/s3-presigned.md` — 이미지 업로드·조회·삭제 흐름과 FastAPI 예시
