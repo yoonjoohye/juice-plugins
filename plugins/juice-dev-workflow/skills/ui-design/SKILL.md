@@ -72,7 +72,7 @@ metadata:
 2. **사용자 흐름**: `docs/data-flow.md`의 사용자 흐름도를 Mermaid로 옮기고, 분기(성공/오류/빈 화면)를 넣는다.
 3. **화면 형태(와이어프레임)**: 주요 화면 3~5개를 PC(1440)·모바일(390) 나란히, **회색 박스 + 영역 이름**으로 위치와 크기만 그린다. 세부 디자인은 그리지 않는다.
 4. **화면별 레퍼런스**: 후보 카드 3개(추천 테두리 강조). 썸네일은 UIBowl이 주는 이미지 주소를 쓰고, 없으면 "이미지 없음" 칸 + UIBowl 링크로 둔다. 이미지는 **내부 검토용**이다.
-5. **캡처본(`docs/ui-review.png`)도 함께 만든다** — 슬랙·메신저로 바로 보낼 수 있게. 설치 없이 맥의 Chrome으로 찍는다:
+5. **캡처본(`docs/ui-review.png`)도 함께 만든다** — 사용자가 직접 공유할 때 쓰도록(자동으로 보내지 않는다). 설치 없이 맥의 Chrome으로 찍는다:
    ```bash
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
      --virtual-time-budget=4000 --window-size=1200,4200 --screenshot=docs/ui-review.png "file://$PWD/docs/ui-review.html"
@@ -81,7 +81,7 @@ metadata:
    - 캡처본을 Read로 직접 열어 겹침·잘림·빈 칸·흐름도 오류를 고친다.
 
 ## 6단계. 승인
-1. 확인서를 보여준다: 가능하면 아티팩트로 게시(비공개로 시작)하고 링크를 주거나, 파일을 전달한다.
+1. 확인서를 **로컬 브라우저로 연다**: `open docs/ui-review.html`. 아티팩트·외부 서비스에 업로드하거나 게시하지 않는다. 채팅에는 파일 경로와 추천 후보·핵심 결정만 짧게 적는다.
 2. **"디자인 승인" 전에는 화면 개발을 시작하지 않는다.** (API·DB 개발은 plan-check 승인만으로 진행 가능)
 3. 승인되면 `docs/ui-design.md` 승인 기록과 확인서 승인란에 날짜(YY.MM.DD)·버전·승인자·선택한 후보를 적는다.
 4. 수정 요청이 오면 반영하고 버전을 올린다(`ui-review.html`의 버전 표시와 `ui-design.md` 승인 기록 갱신).
@@ -95,7 +95,7 @@ metadata:
 [UI/UX 결정] 프로젝트명 (v버전)
 · 화면 N개 → 화면 유형 N개 · 레퍼런스 N개 검토(UIBowl 인기순)
 · 디자인 방향: 키워드 / 주색 #000000 / 글꼴
-· 디자인 확인서: (링크 또는 파일)
+· 디자인 확인서: docs/ui-review.html (브라우저로 열림) · 캡처: docs/ui-review.png
 
 🎨 화면별 추천
 1. [로그인] 추천: 서비스A (적합도 9/10) — 이유 / 대안: B, C

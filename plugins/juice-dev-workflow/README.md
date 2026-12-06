@@ -50,7 +50,7 @@ B2B: React · B2C: Next.js · API: FastAPI · DB: PostgreSQL · 캐시: Redis ·
 - `docs/data-flow.md` 다이어그램·데이터 흐름 표·CRUD 표
 - `docs/plan-review.md` 기획 확인서 (Markdown — 업로드하지 않음)
 - `docs/ui-design.md` 디자인 토큰·컴포넌트 규칙·화면별 레퍼런스·디자인 승인 기록
-- `docs/ui-review.html` 디자인 확인서
+- `docs/ui-review.html` 디자인 확인서 (로컬 브라우저로 열기 — 업로드하지 않음)
 - `docs/reviews/` 검수 보고서·스크린샷
 - `docs/README.md` 개발 문서 목차 · `architecture.md` 구조 · `api.md`+`openapi.json` API 연동 · `flows.md` 흐름도 · `database.md` 데이터 구조
 - `docs/service-guide.md` 서비스 설명서 · `docs/CHANGELOG.md` 업데이트 내역 (비개발자용)
