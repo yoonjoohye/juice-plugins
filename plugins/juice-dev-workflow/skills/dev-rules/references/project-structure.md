@@ -18,7 +18,7 @@ project/
 │   ├── tickets/            # 개발 티켓 (dev-tickets) NN-slug.md + README.md 목록
 │   ├── spec.md             # 기획 명세 + 승인 기록
 │   ├── data-flow.md        # 다이어그램, 데이터 흐름 표, CRUD 표
-│   ├── plan-review.html    # 기획 확인서
+│   ├── plan-review.md      # 기획 확인서
 │   ├── ui-design.md        # UI 결정서 (+ ui-review.html 디자인 확인서)
 │   ├── README.md           # 개발 문서 목차 (dev-docs)
 │   ├── architecture.md     # 시스템 구조·실행·배포

@@ -48,7 +48,7 @@ B2B: React · B2C: Next.js · API: FastAPI · DB: PostgreSQL · 캐시: Redis ·
 - `docs/plan.md` 완성 기획서 (사용자 이야기·화면별 기능·정책·구현/테스트 결정, 출처 [D-번호] 표시)
 - `docs/spec.md` 완성 기준·승인 기록
 - `docs/data-flow.md` 다이어그램·데이터 흐름 표·CRUD 표
-- `docs/plan-review.html` 기획 확인서
+- `docs/plan-review.md` 기획 확인서 (Markdown — 업로드하지 않음)
 - `docs/ui-design.md` 디자인 토큰·컴포넌트 규칙·화면별 레퍼런스·디자인 승인 기록
 - `docs/ui-review.html` 디자인 확인서
 - `docs/reviews/` 검수 보고서·스크린샷
